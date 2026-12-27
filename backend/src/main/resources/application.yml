@@ -52,3 +52,10 @@ app:
     secret: ${JWT_SECRET}
     access-token-expiration-ms: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:300000}
     refresh-token-expiration-ms: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:604800000}
+  github:
+    # OAuth App do GitHub: crie em https://github.com/settings/developers
+    # Authorization callback URL deve apontar para GITHUB_REDIRECT_URI
+    client-id: ${GITHUB_CLIENT_ID:}
+    client-secret: ${GITHUB_CLIENT_SECRET:}
+    redirect-uri: ${GITHUB_REDIRECT_URI:http://localhost:5173/}
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
