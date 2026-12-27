@@ -37,6 +37,22 @@ public class MetricasNegocio {
         registrar("projeto_geracao_total", "falha");
     }
 
+    public void registrarGithubPushSucesso() {
+        registrar("github_push_total", "sucesso");
+    }
+
+    public void registrarGithubPushFalha() {
+        registrar("github_push_total", "falha");
+    }
+
+    public void registrarGithubSyncSucesso() {
+        registrar("github_sync_total", "sucesso");
+    }
+
+    public void registrarGithubSyncFalha() {
+        registrar("github_sync_total", "falha");
+    }
+
     private void registrar(String nome, String resultado) {
         Counter.builder(nome)
                 .tag("resultado", resultado)

@@ -70,6 +70,10 @@ public class SecurityConfig {
                                                 .requestMatchers(HttpMethod.GET,
                                                                 "/actuator/prometheus")
                                                 .permitAll()
+                                                // Webhook público do GitHub: autenticado pela
+                                                // assinatura HMAC (X-Hub-Signature-256)
+                                                .requestMatchers(HttpMethod.POST, "/api/webhooks/github")
+                                                .permitAll()
 
                                                 // Rotas protegidas
                                                 .requestMatchers("/api/admin/**")

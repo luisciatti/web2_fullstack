@@ -9,5 +9,7 @@ public interface ProjetoGitHubJpaRepository extends JpaRepository<ProjetoGitHubE
 
     Optional<ProjetoGitHubEntity> findByRepositorio(String repositorio);
 
+    List<ProjetoGitHubEntity> findAllByRepositorio(String repositorio);
+
     List<ProjetoGitHubEntity> findByRepositorioIn(List<String> repositorios);
 }

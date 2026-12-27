@@ -1,0 +1,15 @@
+ModeloValidacaoTest.class
+AdminUsuariosControllerTest.class
+FrontendPublicAccessTest.class
+GeradorTemplateSemBancoTest.class
+com\web2\controlador\AuthRegistroDesabilitadoTest.class
+com\web2\metricas\MetricasNegocioTest.class
+ProjetoServicoImplTest.class
+com\web2\controlador\AuthControllerTest.class
+ProjetoRepositorioEmMemoriaTest.class
+Web2BackendApplicationTests.class
+com\web2\controlador\AuthRateLimitTest.class
+gerador\ParserJavaUmlTest.class
+ProjetoControladorTest$TestSecurityConfig$1.class
+ProjetoControladorTest.class
+ProjetoControladorTest$TestSecurityConfig.class

@@ -34,6 +34,14 @@ public final class ParserJavaUml {
     private static final Pattern TIPO_COLECAO = Pattern.compile(
             "^(List|Set|Collection|Iterable)<\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*>$");
 
+    /** Declaração intermediária de uma classe extraída dos fontes. */
+    private record Declaracao(
+            String nome,
+            List<AtributoDef> atributos,
+            List<MetodoDef> metodos,
+            List<String> referenciasUm,
+            List<String> referenciasMuitos) {}
+
     private ParserJavaUml() {
     }
 
@@ -45,9 +53,6 @@ public final class ParserJavaUml {
 
     /** Parseia uma lista de arquivos .java (caminho + conteúdo). */
     public static ResultadoParse parsear(List<GitHubArquivo> arquivos) {
-        record Declaracao(String nome, List<AtributoDef> atributos, List<MetodoDef> metodos,
-                List<String> referenciasUm, List<String> referenciasMuitos) {}
-
         List<Declaracao> declaracoes = new ArrayList<>();
         int ignorados = 0;
 

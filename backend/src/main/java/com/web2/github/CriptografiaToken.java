@@ -7,14 +7,13 @@ import java.util.Base64;
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
-import org.springframework.stereotype.Component;
 
 /**
  * Cifra o token OAuth do GitHub antes de gravar no banco (AES-256-GCM).
  * A chave é derivada do JWT_SECRET: quem tem acesso ao banco, mas não ao
  * segredo da aplicação, não consegue recuperar o token.
+ * Registrado como bean em GitHubConfig (a chave vem do app.jwt.secret).
  */
-@Component
 public class CriptografiaToken {
 
     private static final String PREFIXO_CHAVE = "diagramcode:github-token:";
