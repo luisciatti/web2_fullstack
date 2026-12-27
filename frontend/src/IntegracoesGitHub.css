@@ -1,0 +1,73 @@
+/* Estilos para a página de integração GitHub */
+.github-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.github-card__info {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.github-card__title {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+}
+
+.github-card__description {
+    color: var(--text-secondary);
+    margin: 0 0 1rem 0;
+    line-height: 1.5;
+}
+
+.github-card__list {
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.5rem;
+}
+
+.github-card__list li {
+    margin-bottom: 0.25rem;
+}
+
+.github-card__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.github-status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: var(--surface-tertiary);
+    color: var(--text-secondary);
+}
+
+.github-status-badge--ok {
+    background: var(--success-contrast);
+    color: var(--success);
+}
+
+.github-feedback {
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+.github-feedback--ok {
+    background: var(--success-subtle);
+    color: var(--success);
+}
+
+.github-card__aviso {
+    margin: 0.75rem 0 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}

@@ -144,3 +144,47 @@ export async function apiFetch(path, options = {}) {
 export async function authRequest(path, body) {
     return apiFetch(path, { method: 'POST', body, auth: false })
 }
+
+// --- Integração GitHub ---
+
+export async function githubStatus() {
+    return apiFetch('/api/github/status')
+}
+
+export async function githubAutorizar() {
+    return apiFetch('/api/github/autorizar')
+}
+
+export async function githubConectar(code, state) {
+    return apiFetch('/api/github/conectar', {
+        method: 'POST',
+        body: { code, state },
+    })
+}
+
+export async function githubDesconectar() {
+    return apiFetch('/api/github/conectar', { method: 'DELETE' })
+}
+
+export async function githubVinculo(projetoId) {
+    return apiFetch(`/api/projetos/${encodeURIComponent(String(projetoId))}/github`)
+}
+
+export async function githubPush(projetoId, { repo, privado = false } = {}) {
+    return apiFetch(`/api/projetos/${encodeURIComponent(String(projetoId))}/github/push`, {
+        method: 'POST',
+        body: { repo: repo || '', privado },
+    })
+}
+
+export async function githubSync(projetoId) {
+    return apiFetch(`/api/projetos/${encodeURIComponent(String(projetoId))}/github/sync`, {
+        method: 'POST',
+    })
+}
+
+export async function githubDesvincular(projetoId) {
+    return apiFetch(`/api/projetos/${encodeURIComponent(String(projetoId))}/github`, {
+        method: 'DELETE',
+    })
+}

@@ -4,24 +4,32 @@ import Login from './Login.jsx'
 import Projetos from './Projetos.jsx'
 import Sobre from './Sobre.jsx'
 import AdminUsuarios from './AdminUsuarios.jsx'
-import { logout as encerrarSessao, readAuth } from './api.js'
+import IntegracoesGitHub from './IntegracoesGitHub.jsx'
+import {
+    logout as encerrarSessao,
+    readAuth,
+    githubConectar,
+} from './api.js'
 
 // Rotas por hash:
 //   #inicio   → página inicial pública (sobre o projeto) — padrão
 //   #acesso   → login / criar conta
 //   #projetos → área logada (Meus projetos e Editor)
+//   #integracoes → área logada (conexão GitHub)
 export const ROTAS = {
-  inicio: '#inicio',
-  acesso: '#acesso',
-  projetos: '#projetos',
-  usuarios: '#usuarios',
+    inicio: '#inicio',
+    acesso: '#acesso',
+    projetos: '#projetos',
+    usuarios: '#usuarios',
+    integracoes: '#integracoes',
 }
 
 export function rotaDoHash(hash) {
-  if (hash === ROTAS.acesso) return 'acesso'
-  if (hash === ROTAS.projetos) return 'projetos'
-  if (hash === ROTAS.usuarios || /^#usuarios\/[^/]+$/.test(hash)) return 'usuarios'
-  return 'inicio'
+    if (hash === ROTAS.acesso) return 'acesso'
+    if (hash === ROTAS.projetos) return 'projetos'
+    if (hash === ROTAS.integracoes) return 'integracoes'
+    if (hash === ROTAS.usuarios || /^#usuarios\/[^/]+$/.test(hash)) return 'usuarios'
+    return 'inicio'
 }
 
 const lerHash = () => (typeof window === 'undefined' ? '' : window.location.hash)
@@ -75,7 +83,35 @@ export default function App() {
     return () => window.removeEventListener('hashchange', atualizarHash)
   }, [])
 
-  // Normaliza o endereço e protege as rotas.
+  // Tratamento do callback OAuth do GitHub (URL tem ?code=...&state=...).
+  // Deve rodar antes de qualquer return condicional (regra dos hooks).
+  useEffect(() => {
+    const parametros = new URLSearchParams(window.location.search)
+    const code = parametros.get('code')
+    const state = parametros.get('state')
+
+    if (!code || !state) return
+
+    githubConectar(code, state)
+      .then(() => {
+        setAutenticado(true)
+        setTela('projetos')
+        // Limpa query params e navega para a página de integrações.
+        const url = new URL(window.location)
+        url.search = ''
+        url.hash = ROTAS.integracoes
+        window.history.replaceState(null, '', url.toString())
+        setHash(ROTAS.integracoes)
+      })
+      .catch(() => {
+        const url = new URL(window.location)
+        url.search = ''
+        url.hash = ROTAS.integracoes
+        window.history.replaceState(null, '', url.toString())
+        setHash(ROTAS.integracoes)
+      })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   useEffect(() => {
     if (rota === 'inicio' && hash !== ROTAS.inicio) navegar(ROTAS.inicio, { substituir: true })
     else if (rota === 'acesso' && autenticado) navegar(ROTAS.projetos, { substituir: true })
@@ -132,6 +168,10 @@ export default function App() {
     if (!administrador) return null
     const usuarioId = lerUsuarioId(hash)
     return <AdminUsuarios key={usuarioId} usuarioId={usuarioId} onProjetos={irParaProjetos} onLogout={logout} />
+  }
+
+  if (rota === 'integracoes') {
+    return <IntegracoesGitHub onProjetos={irParaProjetos} onLogout={logout} />
   }
 
   if (tela === 'projetos') {
